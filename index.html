@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Recetas Fase IV/C</title>
-<meta name="claude:search" content="Recetario interactivo de un plan de alimentación con control de carbohidratos: 7 desayunos, 7 almuerzos y 7 cenas con ingredientes, pasos y macros aproximados. Se elige cuántas comidas cocinar y las cantidades se recalculan; cada receta termina con la porción de producto final para cada una de dos personas. Incluye una semana de ejemplo. Parecido a un planificador de menú o minuta semanal.">
+<meta name="claude:search" content="Recetario interactivo de un plan de alimentación con control de carbohidratos: 7 desayunos, 7 almuerzos, 7 cenas y las colaciones de la semana, con ingredientes, pasos y macros aproximados. Se elige cuántas comidas cocinar y las cantidades se recalculan; cada receta termina con la porción de producto final para cada una de dos personas. Incluye una semana de ejemplo. Parecido a un planificador de menú o minuta semanal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -34,7 +34,7 @@ header p{margin:8px 0 0;max-width:62ch;color:#cfe0d4}
 <header>
   <div class="wrap">
     <h1>Recetas Fase IV/C</h1>
-    <p>Desayunos, almuerzos y cenas del banco de comidas. Elige cuántas comidas vas a cocinar y las cantidades se recalculan solas. Al final de cada receta está la porción para cada uno.</p>
+    <p>Desayunos, almuerzos, cenas y colaciones de la semana. Elige cuántas comidas vas a cocinar y las cantidades se recalculan solas. Al final de cada receta está la porción para cada uno.</p>
     <div class="who"><span style="background:#ef8fbf33">Ella</span><span style="background:#7cbcf033">Él</span><span>Sin champiñones ni camarones</span></div>
     <nav class="tabs" role="tablist" id="tabs"></nav>
   </div>
@@ -123,7 +123,7 @@ ol.steps li{margin-bottom:6px}
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
 {
 // kcal, proteína, carbohidratos, grasa por 100 g (aprox.)
-const F={pan_int:[250,10,41,3.5],pita_int:[266,9.8,50,2.6],avena:[380,13,60,7],pollo_coc:[165,31,0,3.6],pollo:[110,23,0,1.5],pavo:[105,23,0,1],lomo:[150,21,0,7],molida:[137,21,0,5],salmon:[208,20,0,13],reineta:[90,19,0,1.5],choritos:[26,3.6,1.1,0.7],almejas:[15,2.6,0.5,0.2],huevo:[143,12.6,0.7,9.5],clara:[52,11,0.7,0.2],yema:[322,16,3.6,27],ricota:[150,11,4,10],quesillo:[100,13,3,4],qcrema:[200,8,6,15],leche:[35,3.4,5,0.1],cocol:[75,0.6,1.5,7],crcoco:[197,2,3,20],aceite:[884,0,0,100],mayo:[680,1,1,75],mostaza:[100,6,6,6],palta:[160,2,2,15],aceitunas:[130,1,2,13],tomate:[18,0.9,3.5,0.2],tomtrit:[32,1.6,5.5,0.3],pastatom:[82,4.3,15,0.5],pepino:[15,0.7,3,0.1],lechuga:[15,1.4,2,0.2],espinaca:[23,2.9,1.4,0.4],acelga:[19,1.8,2.1,0.2],zapallo:[17,1.2,3,0.3],brocoli:[34,2.8,4,0.4],coliflor:[25,1.9,3,0.3],cebolla:[40,1.1,9,0.1],puerro:[61,1.5,12,0.3],zanahoria:[41,0.9,8,0.2],pimenton:[31,1,6,0.3],apio:[16,0.7,3,0.2],esparrago:[20,2.2,2,0.1],repollo:[25,1.3,4,0.1],brotes:[30,3,4,0.2],cebollin:[32,1.8,5,0.2],porotosv:[31,1.8,5,0.2],ajo:[149,6.4,31,0.5],jengibre:[80,1.8,16,0.8],cochayuyo:[25,1.5,4,0.3],limon:[22,0.4,7,0.2],hierba:[23,2,3,0.5],quinoa:[368,14,64,6],arroz:[356,7.5,78,0.6],lentejas:[352,24,50,1],tofu:[145,15,3,9],miso:[199,12,26,6],nori:[280,40,30,2],pina:[50,0.5,13,0.1],frutilla:[32,0.7,7.7,0.3],arandano:[57,0.7,14,0.3],kiwi:[61,1.1,15,0.5],manzana:[52,0.3,14,0.2],frambuesa:[52,1.2,12,0.7],melon:[34,0.8,8,0.2],jugonar:[45,0.7,10,0.2],cacao:[228,20,25,14],jamonpavo:[105,17,2,3.5],levadura:[325,50,35,5],jalea:[7,1.2,0.3,0],vino:[82,0.1,2.6,0],soya:[53,8,5,0.6],caldo:[6,0.3,1,0.1]};
+const F={pan_int:[250,10,41,3.5],pita_int:[266,9.8,50,2.6],avena:[380,13,60,7],pollo_coc:[165,31,0,3.6],pollo:[110,23,0,1.5],pavo:[105,23,0,1],lomo:[150,21,0,7],molida:[137,21,0,5],salmon:[208,20,0,13],reineta:[90,19,0,1.5],choritos:[26,3.6,1.1,0.7],almejas:[15,2.6,0.5,0.2],huevo:[143,12.6,0.7,9.5],clara:[52,11,0.7,0.2],yema:[322,16,3.6,27],ricota:[150,11,4,10],quesillo:[100,13,3,4],qcrema:[200,8,6,15],leche:[35,3.4,5,0.1],cocol:[75,0.6,1.5,7],crcoco:[197,2,3,20],aceite:[884,0,0,100],mayo:[680,1,1,75],mostaza:[100,6,6,6],palta:[160,2,2,15],aceitunas:[130,1,2,13],tomate:[18,0.9,3.5,0.2],tomtrit:[32,1.6,5.5,0.3],pastatom:[82,4.3,15,0.5],pepino:[15,0.7,3,0.1],lechuga:[15,1.4,2,0.2],espinaca:[23,2.9,1.4,0.4],acelga:[19,1.8,2.1,0.2],zapallo:[17,1.2,3,0.3],brocoli:[34,2.8,4,0.4],coliflor:[25,1.9,3,0.3],cebolla:[40,1.1,9,0.1],puerro:[61,1.5,12,0.3],zanahoria:[41,0.9,8,0.2],pimenton:[31,1,6,0.3],apio:[16,0.7,3,0.2],esparrago:[20,2.2,2,0.1],repollo:[25,1.3,4,0.1],brotes:[30,3,4,0.2],cebollin:[32,1.8,5,0.2],porotosv:[31,1.8,5,0.2],ajo:[149,6.4,31,0.5],jengibre:[80,1.8,16,0.8],cochayuyo:[25,1.5,4,0.3],limon:[22,0.4,7,0.2],hierba:[23,2,3,0.5],quinoa:[368,14,64,6],arroz:[356,7.5,78,0.6],lentejas:[352,24,50,1],tofu:[145,15,3,9],miso:[199,12,26,6],nori:[280,40,30,2],pina:[50,0.5,13,0.1],frutilla:[32,0.7,7.7,0.3],arandano:[57,0.7,14,0.3],kiwi:[61,1.1,15,0.5],manzana:[52,0.3,14,0.2],frambuesa:[52,1.2,12,0.7],melon:[34,0.8,8,0.2],jugonar:[45,0.7,10,0.2],cacao:[228,20,25,14],jamonpavo:[105,17,2,3.5],levadura:[325,50,35,5],jalea:[7,1.2,0.3,0],vino:[82,0.1,2.6,0],soya:[53,8,5,0.6],caldo:[6,0.3,1,0.1],palmitos:[28,2.5,4.6,0.6],yogurt:[65,9.5,5,0.3],alcachofa:[35,2.5,6,0.2],codorniz:[158,13,0.4,11]};
 
 // Ingrediente: [nombre, cantidad, unidad, gramos, alimento]
 const R=[3/7,4/7], EQ=[.5,.5];
@@ -134,7 +134,7 @@ frutaPina:{n:'Piña y té',src:'Minuta (lunes)',sh:EQ,ing:[['Piña en cubos',2,'
 canasta:{n:'Huevos en canasta',src:'Recetario Cnut, p. 14',sh:EQ,ing:[['Pan de molde integral',4,'rebanadas',120,'pan_int'],['Huevos',4,'u',220,'huevo'],['Aceite de oliva',2,'cdtas',10,'aceite'],['Tomate en rodajas',2,'u',200,'tomate'],['Sal',null,'a gusto',0]],steps:['Hacer un agujero al centro de cada rebanada con un vaso.','Calentar un sartén antiadherente con el aceite a fuego medio y tostar una cara del pan unos 2 minutos.','Dar vuelta el pan y poner un huevo en cada agujero.','Cocinar a fuego suave 4 a 5 minutos, sin dar vuelta, hasta que la clara cuaje y la yema quede blanda. Servir con el tomate.'],por:['2 rebanadas con 2 huevos + 1 tomate','2 rebanadas con 2 huevos + 1 tomate']},
 frutaFrutilla:{n:'Frutillas y café cortado',src:'Minuta (martes)',sh:EQ,ing:[['Frutillas',2,'tazas',300,'frutilla'],['Café de grano',2,'tazas',0],['Leche descremada para cortar',100,'ml',100,'leche']],steps:['Lavar y picar las frutillas. Cortar cada café con 50 ml de leche.'],por:['1 taza de frutillas + 1 café cortado','1 taza de frutillas + 1 café cortado']},
 porridge:{n:'Porridge de avena con cacao',src:'Recetario Cnut, p. 17 (avena ajustada a 30 g por persona)',sh:EQ,ing:[['Avena integral',60,'g',60,'avena'],['Leche descremada',400,'ml',400,'leche'],['Cacao amargo en polvo',2,'cdtas',5,'cacao'],['Canela',null,'a gusto',0],['Stevia',null,'a gusto',0],['Arándanos',2,'tazas',300,'arandano'],['Café',2,'tazas',0]],steps:['Poner la leche, la avena y el cacao en una olla y revolver a fuego bajo hasta que suelte el hervor.','Agregar stevia y canela, revolver y retirar.','Servir tibio con los arándanos encima.'],por:['1 pocillo (≈1¼ taza) con 1 taza de arándanos + café','1 pocillo (≈1¼ taza) con 1 taza de arándanos + café']},
-wraps:{n:'Wraps de ricota y huevo',src:'Recetario Cnut, p. 3',sh:EQ,ing:[['Ricota',125,'g',125,'ricota'],['Huevos',4,'u',220,'huevo'],['Espinaca fresca',60,'g',60,'espinaca'],['Tomate',1,'u',100,'tomate'],['Jamón de pavo',80,'g',80,'jamonpavo'],['Aceite de oliva (para el sartén)',1,'cdta',5,'aceite'],['Pizca de sal',null,'a gusto',0]],steps:['Licuar los huevos con la ricota y la sal hasta que quede homogéneo.','Calentar un sartén con unas gotas de aceite (la pauta no permite aceite en spray).','Echar un poco de mezcla, repartirla por el fondo y dejar hasta que esté seca abajo; dar vuelta con espátula. Salen 6 wraps.','Rellenar con espinaca, tomate en láminas y pavo, y enrollar.'],por:['3 wraps rellenos + 1 taza de kiwi + té verde','3 wraps rellenos + 1 taza de kiwi + té verde']},
+omelette:{n:'Omelette de espinaca, tomate y quesillo',src:'Reemplaza los wraps de ricota · huevos y quesillo son libres en la pauta',sh:EQ,ing:[['Huevos',4,'u',220,'huevo'],['Espinaca fresca',60,'g',60,'espinaca'],['Tomate en cubos',1,'u',100,'tomate'],['Quesillo en cubos',80,'g',80,'quesillo'],['Aceite de oliva',1,'cdta',5,'aceite'],['Sal, pimienta y orégano',null,'a gusto',0]],steps:['Batir 2 huevos por persona con sal y pimienta.','Saltear la espinaca y el tomate 1 minuto en un sartén antiadherente con unas gotas de aceite.','Agregar los huevos batidos y cocinar a fuego bajo. Cuando estén casi cuajados, poner la mitad del quesillo sobre una mitad y doblar.','Repetir para el segundo omelette.'],por:['1 omelette de 2 huevos con 40 g de quesillo + 1 taza de kiwi + té verde','1 omelette de 2 huevos con 40 g de quesillo + 1 taza de kiwi + té verde']},
 frutaKiwi:{n:'Kiwi',src:'Minuta',sh:EQ,ing:[['Kiwi en rodajas',2,'tazas',350,'kiwi']],steps:['Pelar y cortar en rodajas (≈2 kiwis por taza).'],por:['1 taza (≈2 kiwis)','1 taza (≈2 kiwis)']},
 hotcakes:{n:'Hotcakes de manzana y canela',src:'Recetario Cnut, p. 18 (ajustado a 30 g de avena por persona)',sh:EQ,ing:[['Harina de avena integral',60,'g',60,'avena'],['Manzana rallada',0.5,'taza',100,'manzana'],['Huevos',2,'u',110,'huevo'],['Agua',120,'ml',0],['Alulosa',1,'cdta',0],['Canela y esencia de vainilla',null,'a gusto',0],['Aceite de coco (para el sartén)',1,'cdta',5,'aceite'],['Frambuesas',1,'taza',120,'frambuesa'],['Leche descremada para el café',100,'ml',100,'leche']],steps:['Mezclar la harina, la manzana, los huevos, el agua, la alulosa, la canela y la vainilla hasta que no queden grumos.','Calentar un sartén antiadherente con unas gotas de aceite de coco.','Poner un cucharón de mezcla y cocinar 2 minutos por lado. Salen unos 6 hotcakes.','Servir con canela y las frambuesas.'],por:['3 hotcakes + ½ taza de frambuesas + café cortado','3 hotcakes + ½ taza de frambuesas + café cortado']},
 panNube:{n:'Pan nube con quesillo y tomate',src:'Recetario Cnut, p. 5',sh:EQ,ing:[['Queso crema light',100,'g',100,'qcrema'],['Huevos',3,'u',165,'huevo'],['Bicarbonato',0.25,'cdta',0],['Sal, orégano o romero',null,'a gusto',0],['Quesillo',120,'g',120,'quesillo'],['Tomate',1.5,'u',150,'tomate'],['Melón en cubos',2,'tazas',320,'melon'],['Leche descremada para el té',200,'ml',200,'leche']],steps:['Precalentar el horno a 150 °C.','Separar claras y yemas. Batir las claras con el bicarbonato a punto de nieve.','Batir las yemas con el queso crema y una pizca de sal hasta que quede liso.','Unir las claras a la mezcla de yemas con movimientos envolventes.','Poner 6 cucharadas grandes sobre papel de horno y hornear 20 minutos hasta que doren. Dejar enfriar un poco.','Servir con quesillo y tomate en láminas.'],note:'Se usan las claras y las yemas en la misma receta, así que no sobra nada.',por:['3 panes nube con 60 g de quesillo y tomate + 1 taza de melón + té con leche','3 panes nube con 60 g de quesillo y tomate + 1 taza de melón + té con leche']},
@@ -176,6 +176,19 @@ miso:{n:'Sopa miso con tofu',src:'Recetario Cnut, p. 24',sh:EQ,ing:[['Pasta miso
 sashimi:{n:'Sashimi y rolls de pepino',src:'Minuta (viernes), sushi sin arroz',sh:R,ing:[['Salmón fresco apto para sashimi',250,'g',250,'salmon'],['Pepino grande',1,'u',300,'pepino'],['Hojas de nori',2,'u',5,'nori'],['Palta',60,'g',60,'palta'],['Salsa de soya baja en sodio',2,'cdas',30,'soya'],['Jengibre encurtido',null,'opcional',0]],steps:['Cortar la mitad del salmón en láminas para el sashimi.','Cortar el pepino en láminas largas con pelador.','Sobre el nori, poner láminas de pepino, bastones de salmón y palta, y enrollar; cortar en trozos.','Servir con soya.'],note:'Para personas mayores conviene comprar pescado congelado o de proveedor de sushi, o sellar el salmón por fuera.',por:['≈6 láminas + 4 rolls (105 g de salmón)','≈8 láminas + 5 rolls (145 g de salmón)']},
 ceviche:{n:'Ceviche de cochayuyo',src:'Recetario Cnut, p. 25 (media receta)',sh:EQ,ing:[['Cochayuyo (½ atado, cocido)',250,'g',250,'cochayuyo'],['Cebolla',1,'u',120,'cebolla'],['Cilantro',0.5,'atado',15,'hierba'],['Ají verde',0.5,'u',10,'pimenton'],['Limones (jugo)',2,'u',60,'limon'],['Pimentón rojo',0.5,'u',70,'pimenton'],['Aceite de oliva',2,'cdtas',10,'aceite'],['Sal',null,'a gusto',0]],steps:['Hervir el cochayuyo hasta que esté blando, escurrir y enfriar.','Picar en cubitos el cochayuyo, la cebolla, el pimentón, el ají y el cilantro.','Mezclar con el limón, el aceite y la sal. Reposar 1 hora antes de servir.'],por:['≈1 taza','≈1 taza']},
 marinera:{n:'Sopa marinera',src:'Minuta (sábado), sin camarones',sh:R,ing:[['Reineta en trozos',250,'g',250,'reineta'],['Choritos con concha',400,'g',400,'choritos'],['Almejas con concha',300,'g',300,'almejas'],['Cebolla',1,'u',120,'cebolla'],['Pimentón',100,'g',100,'pimenton'],['Zanahoria',80,'g',80,'zanahoria'],['Ajo',2,'dientes',8,'ajo'],['Vino blanco',60,'ml',60,'vino'],['Caldo de verduras',1,'litro',1000,'caldo'],['Aceite de oliva',1,'cda',13,'aceite'],['Ají de color, comino y cilantro',null,'a gusto',0]],steps:['Lavar bien los choritos y las almejas; descartar los que estén abiertos.','Sofreír la cebolla, el ajo, el pimentón y la zanahoria en el aceite con el ají de color.','Agregar el vino, dejar evaporar y sumar el caldo; hervir 10 minutos.','Agregar los mariscos y, cuando se abran (5 minutos), la reineta; cocinar 4 minutos más. Terminar con cilantro.'],por:['≈1¾ taza (105 g de reineta + mariscos)','≈2¼ taza (145 g de reineta + mariscos)']},
+colPalmitos:{n:'Palmitos',src:'Minuta',sh:EQ,ing:[['Palmitos en conserva, escurridos',200,'g',200,'palmitos'],['Limón y sal',null,'a gusto',0]],steps:['Escurrir, cortar en rodajas y aliñar con limón.'],por:['½ taza (≈4 palmitos, 100 g)','½ taza (≈4 palmitos, 100 g)']},
+colYogurt:{n:'Yogurt sin azúcar',src:'Minuta · Soprole Protein, Loncoleche Protein o natural',sh:EQ,ing:[['Yogurt sin azúcar',2,'potes',310,'yogurt'],['Canela',null,'opcional',0]],steps:['Servir frío; se le puede poner canela.'],note:'Cuenta como 1 de los 1 a 2 lácteos del día.',por:['1 pote (≈155 g)','1 pote (≈155 g)']},
+colApio:{n:'Bastones de apio',src:'Minuta',sh:EQ,ing:[['Apio',4,'tallos',200,'apio']],steps:['Lavar y cortar en bastones de unos 10 cm para untar en la pasta.'],por:['2 tallos en bastones (≈100 g)','2 tallos en bastones (≈100 g)']},
+pastaAlcachofa:{n:'Pasta de alcachofas',src:'Recetario Cnut, p. 61',sh:[1/6,1/6],batch:'Rinde ≈1¼ taza: sirve para el miércoles y el jueves. Dura 4 a 5 días refrigerada en frasco cerrado.',ing:[['Fondos de alcachofa, escurridos',1,'frasco (240 g)',240,'alcachofa'],['Aceite de oliva',1,'cda',13,'aceite'],['Jugo de limón',1,'cda',15,'limon'],['Ajo',0.5,'diente',2,'ajo'],['Sal y pimienta',null,'a gusto',0]],steps:['Poner todo en la procesadora o la licuadora hasta formar una pasta.','Probar y ajustar sal y limón.'],por:['3 cucharadas (≈45 g)','3 cucharadas (≈45 g)']},
+pastaPalmitos:{n:'Pasta de palmitos',src:'Recetario Cnut, p. 60 (media receta)',sh:[.2,.2],batch:'Rinde ≈1 taza; lo que sobra sirve como dip con verduras. Dura 4 a 5 días refrigerada.',ing:[['Palmitos escurridos',1,'tarro (200 g)',200,'palmitos'],['Aceite de oliva',2,'cdtas',10,'aceite'],['Jugo de limón',1,'cda',15,'limon'],['Ajo',0.5,'diente',2,'ajo'],['Sal',null,'a gusto',0]],steps:['Mezclar todo en la licuadora y ajustar la sal.'],por:['3 cucharadas (≈45 g)','3 cucharadas (≈45 g)']},
+rollitosPavo:{n:'Rollitos de pavo',src:'Minuta',sh:EQ,ing:[['Jamón de pavo',4,'láminas',80,'jamonpavo']],steps:['Untar cada lámina con la pasta del día y enrollar.'],note:'La pauta pide moderar el jamón: por eso esta colación va solo 2 veces por semana.',por:['2 rollitos (40 g de pavo)','2 rollitos (40 g de pavo)']},
+huevoCopa:{n:'Huevo a la copa',src:'Minuta',sh:EQ,ing:[['Huevos',2,'u',110,'huevo'],['Sal',null,'pizca',0]],steps:['Poner los huevos en agua hirviendo por 5 a 6 minutos.','Pasarlos a agua fría 1 minuto y servir.'],por:['1 huevo','1 huevo']},
+codorniz:{n:'Huevos de codorniz',src:'Minuta',sh:EQ,ing:[['Huevos de codorniz',10,'u',100,'codorniz'],['Sal',null,'pizca',0]],steps:['Hervir 3 minutos y pasar a agua fría, o comprarlos ya cocidos en conserva. Pelar.'],por:['5 huevitos','5 huevitos']},
+cherry:{n:'Tomates cherry',src:'Minuta',sh:EQ,ing:[['Tomates cherry',2,'tazas',300,'tomate'],['Sal y orégano',null,'opcional',0]],steps:['Lavar y servir enteros o en mitades.'],por:['1 taza (≈10 tomates)','1 taza (≈10 tomates)']},
+lecheCacao:{n:'Leche con cacao sin azúcar',src:'Minuta',sh:EQ,ing:[['Leche descremada',400,'ml',400,'leche'],['Cacao amargo en polvo',2,'cdtas',5,'cacao'],['Stevia y canela',null,'a gusto',0]],steps:['Calentar la leche sin que hierva, agregar el cacao y la stevia y batir bien.'],note:'Cuenta como 1 de los 1 a 2 lácteos del día.',por:['1 taza (200 ml)','1 taza (200 ml)']},
+pepinoApio:{n:'Bastones de pepino y apio',src:'Minuta',sh:EQ,ing:[['Pepino',200,'g',200,'pepino'],['Apio',200,'g',200,'apio'],['Limón y sal',null,'a gusto',0]],steps:['Cortar en bastones y aliñar con limón y sal.'],por:['≈1 taza de bastones','≈1 taza de bastones']},
+esparragosMayo:{n:'Espárragos con mayonesa',src:'Minuta',sh:EQ,ing:[['Espárragos',300,'g',300,'esparrago'],['Mayonesa',2,'cdtas',10,'mayo'],['Jugo de limón',1,'cdta',5,'limon']],steps:['Quitar la parte dura y cocer los espárragos al vapor 4 a 5 minutos; enfriar.','Mezclar la mayonesa con el limón y servir al lado.'],por:['≈8 espárragos (150 g) + 1 cdta de mayonesa','≈8 espárragos (150 g) + 1 cdta de mayonesa']},
+fondosAlc:{n:'Fondos de alcachofa',src:'Minuta',sh:EQ,ing:[['Fondos de alcachofa',6,'u',180,'alcachofa'],['Aceite de oliva',1,'cdta',5,'aceite'],['Limón, sal y ciboulette',null,'a gusto',0]],steps:['Escurrir y aliñar con aceite, limón, sal y ciboulette.'],por:['3 fondos (≈90 g)','3 fondos (≈90 g)']},
 pimentones:{n:'Pimentones rellenos de acelga y carne',src:'Recetario Cnut, p. 33 (con carne molida y sin champiñones)',sh:[3/8,4/8],ing:[['Pimentones rojos',4,'u',600,'pimenton'],['Carne molida 5% grasa',250,'g',250,'molida'],['Acelga picada',200,'g',200,'acelga'],['Cebolla',80,'g',80,'cebolla'],['Ajo',2,'dientes',6,'ajo'],['Yemas (las que sobraron del bavarois)',2,'u',34,'yema'],['Tomate triturado natural',0.5,'taza',120,'tomtrit'],['Aceite de oliva',1,'cdta',5,'aceite'],['Sal, pimienta y perejil',null,'a gusto',0]],steps:['Cortar los pimentones por la mitad a lo largo, sacar semillas y hervirlos 8 minutos en agua con sal; escurrir.','Sofreír la cebolla y el ajo en el aceite, agregar la carne y luego la acelga hasta que se marchite.','Fuera del fuego, mezclar con las 2 yemas para ligar el relleno.','Rellenar las 8 mitades, bañar con el tomate y hornear a 180 °C por 15 minutos.'],por:['3 mitades rellenas (≈95 g de carne cruda)','4 mitades rellenas (≈125 g de carne cruda) · sobra 1 mitad']}
 };
 
@@ -184,7 +197,7 @@ des:[
 {id:'D1',t:'Pan con pasta de ave',d:'Lunes',c:['pastaAve','frutaPina']},
 {id:'D2',t:'Huevos en canasta',d:'Martes',c:['canasta','frutaFrutilla']},
 {id:'D3',t:'Porridge de avena',d:'Miércoles',c:['porridge']},
-{id:'D4',t:'Wraps de ricota y huevo',d:'Jueves',c:['wraps','frutaKiwi']},
+{id:'D4',t:'Omelette de espinaca y quesillo',d:'Jueves',c:['omelette','frutaKiwi']},
 {id:'D5',t:'Hotcakes de manzana',d:'Viernes',c:['hotcakes']},
 {id:'D6',t:'Pan nube con quesillo',d:'Sábado',c:['panNube']},
 {id:'D7',t:'Pita con huevos revueltos',d:'Domingo',c:['pita']}],
@@ -203,10 +216,18 @@ cen:[
 {id:'C4',t:'Spaghetti de zapallo con boloñesa',d:'Jueves',c:['ensApio','fetuccini','bolognesa']},
 {id:'C5',t:'Sopa miso y sashimi',d:'Viernes',c:['miso','sashimi']},
 {id:'C6',t:'Ceviche y sopa marinera',d:'Sábado',c:['ceviche','marinera']},
-{id:'C7',t:'Pimentones rellenos',d:'Domingo',c:['cremaZapallo','pimentones']}]
+{id:'C7',t:'Pimentones rellenos',d:'Domingo',c:['cremaZapallo','pimentones']}],
+col:[
+{id:'Col',t:'Palmitos y yogurt',d:'Lunes',c:['colPalmitos','colYogurt'],lab:['Media mañana','Media tarde']},
+{id:'Col',t:'Yogurt y rollitos de pavo',d:'Martes',c:['colYogurt','pastaPalmitos','rollitosPavo'],lab:['Media mañana','Media tarde','Media tarde']},
+{id:'Col',t:'Apio con pasta y huevo a la copa',d:'Miércoles',c:['colApio','pastaAlcachofa','huevoCopa'],lab:['Media mañana','Media mañana','Media tarde']},
+{id:'Col',t:'Codorniz y rollitos de pavo',d:'Jueves',c:['codorniz','pastaAlcachofa','rollitosPavo'],lab:['Media mañana','Media tarde','Media tarde']},
+{id:'Col',t:'Cherry y leche con cacao',d:'Viernes',c:['cherry','lecheCacao'],lab:['Media mañana','Media tarde']},
+{id:'Col',t:'Pepino y espárragos',d:'Sábado',c:['pepinoApio','esparragosMayo'],lab:['Media mañana','Media tarde']},
+{id:'Col',t:'Palmitos y alcachofas',d:'Domingo',c:['colPalmitos','fondosAlc'],lab:['Media mañana','Media tarde']}]
 };
 const COL={Lunes:['Palmitos','Yogurt sin azúcar'],Martes:['Yogurt sin azúcar','Rollitos de pavo con pasta de palmitos'],'Miércoles':['Apio con pasta de alcachofas','Huevo a la copa'],Jueves:['Huevos de codorniz','Rollitos de pavo con pasta de alcachofas'],Viernes:['Tomates cherry','Leche con cacao sin azúcar'],'Sábado':['Pepino y apio','Espárragos con mayonesa'],Domingo:['Palmitos','Fondos de alcachofa']};
-const TABS=[['des','Desayunos'],['alm','Almuerzos'],['cen','Cenas'],['sem','Semana']];
+const TABS=[['des','Desayunos'],['alm','Almuerzos'],['cen','Cenas'],['col','Colaciones'],['sem','Semana']];
 const DAYS=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
 
 const recipeTotal=c=>{const t=[0,0,0,0];for(const i of c.ing){const f=F[i[4]];if(!f)continue;for(let k=0;k<4;k++)t[k]+=f[k]*i[3]/100}return t};
@@ -227,7 +248,7 @@ const r0=v=>Math.round(v);
 const macLine=v=>`<div class="mac"><span><b>${r0(v[1])} g</b> proteína</span><span><b>${r0(v[2])} g</b> carbohidratos</span><span><b>${r0(v[3])} g</b> grasa</span></div>`;
 const bar=v=>{const p=v[1]*4,c=v[2]*4,g=v[3]*9,t=p+c+g||1;return `<div class="bar" aria-hidden="true"><i style="width:${p/t*100}%;background:var(--li)"></i><i style="width:${c/t*100}%;background:#e3b23c"></i><i style="width:${g/t*100}%;background:var(--acc)"></i></div>`};
 
-let tab='des',sel={des:0,alm:0,cen:0},n=1;
+let tab='des',sel={des:0,alm:0,cen:0,col:0},n=1;
 try{const s=JSON.parse(localStorage.getItem('fase4c')||'{}');if(s.tab)tab=s.tab;if(s.sel)sel=Object.assign(sel,s.sel)}catch(e){}
 const save=()=>{try{localStorage.setItem('fase4c',JSON.stringify({tab,sel}))}catch(e){}};
 const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h))tab=h;
@@ -247,21 +268,21 @@ function person(name,cls,v){return `<div class="pm" style="--c:var(--${cls})"><h
 function renderMeal(){
   const m=MEALS[tab][sel[tab]];
   const lu=mealMac(m,0),li=mealMac(m,1);
-  let html=`<section class="meal"><h2>${esc(m.t)}</h2><p class="sub">${m.id} · ${m.d} en la semana de ejemplo${m.carb?' · lleva arroz, quinoa o legumbres':''}. Macros por persona para esta comida completa:</p>
+  let html=`<section class="meal"><h2>${esc(m.t)}</h2><p class="sub">${m.id==='Col'?'Colaciones del':m.id+' ·'} ${m.d} en la semana de ejemplo${m.carb?' · lleva arroz, quinoa o legumbres':''}. Macros por persona para esta comida completa:</p>
   <div class="top">${person('Ella','lu',lu)}${person('Él','li',li)}</div>
   <div class="step"><div class="lbl"><b>Cocinar para</b> <small>1 = una comida para los dos. Las recetas marcadas como tanda no cambian.</small></div>
   <div class="ctl"><button id="mn" aria-label="Menos comidas">−</button><output id="nv">${n}</output><button id="mp" aria-label="Más comidas">+</button></div></div>`;
-  for(const k of m.c){
+  m.c.forEach((k,ix)=>{
     const c=C[k],t=c.batch?1:n;
     const vl=comp(k,0),vi=comp(k,1);
-    html+=`<article class="rec"><h3>${esc(c.n)}</h3><span class="tag">${esc(c.src)}</span>${c.batch?`<div class="batch">${esc(c.batch)}</div>`:''}
+    html+=`<article class="rec"><h3>${m.lab?esc(m.lab[ix])+' · ':''}${esc(c.n)}</h3><span class="tag">${esc(c.src)}</span>${c.batch?`<div class="batch">${esc(c.batch)}</div>`:''}
     <div class="cols"><div><h4>Ingredientes${!c.batch&&n>1?` (×${n})`:''}</h4><ul class="ing">${c.ing.map(i=>`<li><b>${i[1]==null?esc(i[2]):fq(i[1]*t,i[2])}</b><span>${esc(i[0])}</span></li>`).join('')}</ul></div>
     <div><h4>Preparación</h4><ol class="steps">${c.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${c.note?`<p class="note">${esc(c.note)}</p>`:''}</div></div>
     <div class="por">
       <div style="--c:var(--lu)"><h5>Porción de ella</h5><p>${esc(c.por[0])}</p><div class="mac"><span><b>${r0(vl[0])}</b> kcal</span><span><b>${r0(vl[1])} g</b> P</span><span><b>${r0(vl[2])} g</b> C</span><span><b>${r0(vl[3])} g</b> G</span></div></div>
       <div style="--c:var(--li)"><h5>Porción de él</h5><p>${esc(c.por[1])}</p><div class="mac"><span><b>${r0(vi[0])}</b> kcal</span><span><b>${r0(vi[1])} g</b> P</span><span><b>${r0(vi[2])} g</b> C</span><span><b>${r0(vi[3])} g</b> G</span></div></div>
     </div></article>`;
-  }
+  });
   mainEl.innerHTML=html+'</section>';
   document.getElementById('mn').onclick=()=>{if(n>1){n--;renderMeal()}};
   document.getElementById('mp').onclick=()=>{if(n<7){n++;renderMeal()}};
@@ -271,13 +292,15 @@ function renderWeek(){
   const cell=(g,i)=>{const m=MEALS[g][i];return `<button data-g="${g}" data-i="${i}">${m.id} ${esc(m.t)}${m.carb?' ✔':''}</button>`};
   let rows='';
   DAYS.forEach((d,i)=>{
-    const lu=['des','alm','cen'].reduce((a,g)=>a+mealMac(MEALS[g][i],0)[0],0);
-    const li=['des','alm','cen'].reduce((a,g)=>a+mealMac(MEALS[g][i],1)[0],0);
-    rows+=`<tr><td><b>${d}</b></td><td>${cell('des',i)}</td><td>${esc(COL[d][0])}</td><td>${cell('alm',i)}</td><td>${esc(COL[d][1])}</td><td>${cell('cen',i)}</td><td class="kc"><span style="color:var(--lu)">${r0(lu)}</span> / <span style="color:var(--li)">${r0(li)}</span></td></tr>`;
+    const G=['des','alm','cen','col'];
+    const lu=G.reduce((a,g)=>a+mealMac(MEALS[g][i],0)[0],0);
+    const li=G.reduce((a,g)=>a+mealMac(MEALS[g][i],1)[0],0);
+    const cb=t=>`<button data-g="col" data-i="${i}">${esc(t)}</button>`;
+    rows+=`<tr><td><b>${d}</b></td><td>${cell('des',i)}</td><td>${cb(COL[d][0])}</td><td>${cell('alm',i)}</td><td>${cb(COL[d][1])}</td><td>${cell('cen',i)}</td><td class="kc"><span style="color:var(--lu)">${r0(lu)}</span> / <span style="color:var(--li)">${r0(li)}</span></td></tr>`;
   });
-  mainEl.innerHTML=`<section class="meal"><h2>Semana de ejemplo</h2><p class="sub">Cada opción del banco se usa una vez. Hay 4 almuerzos con carbohidrato (✔): lunes, miércoles, viernes y domingo. Toca una comida para ver su receta.</p>
+  mainEl.innerHTML=`<section class="meal"><h2>Semana de ejemplo</h2><p class="sub">Cada opción del banco se usa una vez. Hay 4 almuerzos con carbohidrato (✔): lunes, miércoles, viernes y domingo. Toca cualquier comida o colación para ver su receta.</p>
   <table class="week stack"><thead><tr><th>Día</th><th>Desayuno</th><th>Colación mañana</th><th>Almuerzo</th><th>Colación tarde</th><th>Cena</th><th>kcal ella / él*</th></tr></thead><tbody>${rows}</tbody></table>
-  <p class="legend">* Suma aproximada de desayuno, almuerzo y cena, sin colaciones. La pauta no fija una meta de calorías.</p>
+  <p class="legend">* Suma aproximada de las 5 comidas del día, colaciones incluidas. La pauta no fija una meta de calorías.</p>
   <p class="note"><b>Para cocinar en tanda (por ejemplo, el domingo):</b> consomé para toda la semana; crema de zapallo italiano para el lunes y el domingo; crema de tomate para el miércoles y el viernes; doble boloñesa el martes para el jueves.</p></section>`;
 }
 
