@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recetas Fase IV/C</title>
+<meta name="claude:search" content="Recetario interactivo de un plan de alimentación con control de carbohidratos: 7 desayunos, 7 almuerzos y 7 cenas con ingredientes, pasos y macros aproximados. Se elige cuántas comidas cocinar y las cantidades se recalculan; cada receta termina con la porción de producto final para cada una de dos personas. Incluye una semana de ejemplo. Parecido a un planificador de menú o minuta semanal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121a16);--ink:light-dark(#18231d,#e8efe9);--mut:light-dark(#5b6a61,#9fb0a5);--hero:light-dark(#1f4d36,#163a29);--heroink:#f2f7f1;--acc:light-dark(#d6452f,#ff7a5c);--card:light-dark(#f4f7f3,#1a241f);--line:light-dark(#dfe6df,#2b3832);--lu:light-dark(#b0447a,#ef8fbf);--li:light-dark(#1f6fa8,#7cbcf0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--hero);color:var(--heroink);padding:28px 0 0}
+header h1{font-size:clamp(30px,6vw,46px)}
+header p{margin:8px 0 0;max-width:62ch;color:#cfe0d4}
+.who{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.who span{background:#ffffff1c;border-radius:99px;padding:4px 12px;font-size:14px}
+.tabs{display:flex;gap:4px;margin-top:20px;overflow-x:auto}
+.tabs button{background:none;border:0;color:#cfe0d4;padding:12px 16px;min-height:44px;border-radius:10px 10px 0 0;font-weight:600;flex:none}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Recetas Fase IV/C</h1>
+    <p>Desayunos, almuerzos y cenas del banco de comidas. Elige cuántas comidas vas a cocinar y las cantidades se recalculan solas. Al final de cada receta está la porción para cada uno.</p>
+    <div class="who"><span style="background:#ef8fbf33">Ella</span><span style="background:#7cbcf033">Él</span><span>Sin champiñones ni camarones</span></div>
+    <nav class="tabs" role="tablist" id="tabs"></nav>
+  </div>
+</header>
+
+<style>
+.crit{margin:18px 0 0;background:var(--card);border-radius:12px;padding:4px 16px}
+.crit summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px;display:flex;align-items:center}
+.crit ul{margin:0 0 12px;padding-left:20px;color:var(--mut);font-size:15px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:18px 0 6px;scroll-snap-type:x proximity}
+.chips button{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:8px 12px;min-height:44px;text-align:left;scroll-snap-align:start;max-width:200px}
+.chips button b{display:block;font-size:13px;color:var(--mut)}
+.chips button span{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chips button[aria-pressed=true]{background:var(--hero);color:var(--heroink);border-color:var(--hero)}
+.chips button[aria-pressed=true] b{color:#cfe0d4}
+</style>
+<div class="wrap">
+  <details class="crit">
+    <summary>Cómo se calculan las porciones</summary>
+    <ul>
+      <li><b>Arroz, quinoa y legumbres:</b> ¾ de taza cocida para ella y 1 taza para él, como indica la pauta de la nutricionista.</li>
+      <li><b>Pan, fruta, lácteos y huevos al desayuno:</b> la misma porción para los dos (pauta: 1 porción de pan, 1 taza de fruta, 1 a 2 lácteos al día).</li>
+      <li><b>Carne, pollo y pescado de almuerzo y cena:</b> él recibe un tercio más que ella (proporción 3:4). Esto es criterio mío, no de la pauta: usé la misma proporción que la nutricionista fijó para los carbohidratos. Conviene confirmarlo con ella.</li>
+      <li><b>Sopas, cremas, verduras y postres:</b> iguales para los dos; en la pauta las verduras son libres.</li>
+      <li><b>Macros:</b> son aproximados y salen de tablas generales de composición de alimentos. Sirven para comparar comidas, no son una medición exacta.</li>
+    </ul>
+  </details>
+  <div class="chips" id="chips"></div>
+</div>
+
+<style>
+main{padding:8px 0 48px}
+.meal h2{font-size:clamp(26px,4.6vw,36px);margin:12px 0 6px}
+.meal .sub{color:var(--mut);margin:0 0 16px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.pm{border-radius:14px;padding:14px 16px;background:var(--card);border-top:5px solid var(--c)}
+.pm h3{font-size:17px;color:var(--c)}
+.pm .k{font-family:Outfit,sans-serif;font-size:34px;font-weight:700;margin:2px 0}
+.pm .k small{font-size:15px;font-weight:600;color:var(--mut)}
+.mac{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.mac b{color:var(--ink)}
+.bar{display:flex;height:8px;border-radius:9px;overflow:hidden;margin-top:8px;background:var(--line)}
+.bar i{display:block}
+.step{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 4px;padding:12px 16px;border:1px solid var(--line);border-radius:14px}
+.step .lbl{flex:1 1 220px}
+.step .lbl small{display:block;color:var(--mut);font-size:13px}
+.ctl{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ctl button{width:44px;height:44px;border:0;background:var(--card);color:var(--ink);font-size:22px}
+.ctl output{min-width:48px;text-align:center;font-weight:600;font-size:18px}
+</style>
+<main class="wrap" id="main"></main>
+
+<style>
+.rec{border-top:2px solid var(--ink);margin-top:28px;padding-top:14px}
+.rec h3{font-size:22px}
+.tag{display:inline-block;font-size:13px;color:var(--mut);margin:4px 0 0}
+.note{font-size:14px;color:var(--mut);background:var(--card);border-radius:10px;padding:8px 12px;margin:10px 0 0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;margin-top:12px}
+@media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}}
+.ing{list-style:none;margin:0;padding:0}
+.ing li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ing li b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.cols h4{margin:0 0 6px;font-size:14px;color:var(--mut);font-weight:600}
+ol.steps{margin:0;padding-left:22px;font-size:15px}
+ol.steps li{margin-bottom:6px}
+.batch{font-size:13px;color:var(--acc);font-weight:600;margin-top:6px}
+.por{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media(max-width:560px){.por{grid-template-columns:minmax(0,1fr)}}
+.por div{border-radius:12px;padding:12px 14px;border-left:5px solid var(--c);background:var(--card)}
+.por h5{margin:0 0 4px;font-size:15px;color:var(--c)}
+.por p{margin:0 0 6px;font-size:15px}
+.por .mac{font-size:13px}
+</style>
+
+<style>
+.week{width:100%;border-collapse:collapse;font-size:14px;margin-top:16px}
+.week th,.week td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.week th{font-size:13px;color:var(--mut);font-weight:600}
+.week td button{background:none;border:0;padding:0;color:var(--ink);text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;min-height:auto}
+.week .kc{font-variant-numeric:tabular-nums;white-space:nowrap}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:10px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+
+<script>
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+{
+// kcal, proteína, carbohidratos, grasa por 100 g (aprox.)
+const F={pan_int:[250,10,41,3.5],pita_int:[266,9.8,50,2.6],avena:[380,13,60,7],pollo_coc:[165,31,0,3.6],pollo:[110,23,0,1.5],pavo:[105,23,0,1],lomo:[150,21,0,7],molida:[137,21,0,5],salmon:[208,20,0,13],reineta:[90,19,0,1.5],choritos:[26,3.6,1.1,0.7],almejas:[15,2.6,0.5,0.2],huevo:[143,12.6,0.7,9.5],clara:[52,11,0.7,0.2],yema:[322,16,3.6,27],ricota:[150,11,4,10],quesillo:[100,13,3,4],qcrema:[200,8,6,15],leche:[35,3.4,5,0.1],cocol:[75,0.6,1.5,7],crcoco:[197,2,3,20],aceite:[884,0,0,100],mayo:[680,1,1,75],mostaza:[100,6,6,6],palta:[160,2,2,15],aceitunas:[130,1,2,13],tomate:[18,0.9,3.5,0.2],tomtrit:[32,1.6,5.5,0.3],pastatom:[82,4.3,15,0.5],pepino:[15,0.7,3,0.1],lechuga:[15,1.4,2,0.2],espinaca:[23,2.9,1.4,0.4],acelga:[19,1.8,2.1,0.2],zapallo:[17,1.2,3,0.3],brocoli:[34,2.8,4,0.4],coliflor:[25,1.9,3,0.3],cebolla:[40,1.1,9,0.1],puerro:[61,1.5,12,0.3],zanahoria:[41,0.9,8,0.2],pimenton:[31,1,6,0.3],apio:[16,0.7,3,0.2],esparrago:[20,2.2,2,0.1],repollo:[25,1.3,4,0.1],brotes:[30,3,4,0.2],cebollin:[32,1.8,5,0.2],porotosv:[31,1.8,5,0.2],ajo:[149,6.4,31,0.5],jengibre:[80,1.8,16,0.8],cochayuyo:[25,1.5,4,0.3],limon:[22,0.4,7,0.2],hierba:[23,2,3,0.5],quinoa:[368,14,64,6],arroz:[356,7.5,78,0.6],lentejas:[352,24,50,1],tofu:[145,15,3,9],miso:[199,12,26,6],nori:[280,40,30,2],pina:[50,0.5,13,0.1],frutilla:[32,0.7,7.7,0.3],arandano:[57,0.7,14,0.3],kiwi:[61,1.1,15,0.5],manzana:[52,0.3,14,0.2],frambuesa:[52,1.2,12,0.7],melon:[34,0.8,8,0.2],jugonar:[45,0.7,10,0.2],cacao:[228,20,25,14],jamonpavo:[105,17,2,3.5],levadura:[325,50,35,5],jalea:[7,1.2,0.3,0],vino:[82,0.1,2.6,0],soya:[53,8,5,0.6],caldo:[6,0.3,1,0.1]};
+
+// Ingrediente: [nombre, cantidad, unidad, gramos, alimento]
+const R=[3/7,4/7], EQ=[.5,.5];
+
+const C={
+pastaAve:{n:'Pan integral con pasta de ave',src:'Minuta (lunes) · pasta de ave casera',sh:EQ,ing:[['Pan de molde integral',4,'rebanadas',120,'pan_int'],['Pechuga de pollo cocida',120,'g',120,'pollo_coc'],['Palta',60,'g',60,'palta'],['Mayonesa',1,'cdta',5,'mayo'],['Jugo de limón',1,'cda',15,'limon'],['Cebollín picado',10,'g',10,'cebollin'],['Sal y pimienta',null,'a gusto',0]],steps:['Desmenuzar el pollo cocido muy fino (o pasarlo por la procesadora).','Moler la palta con el limón y la mayonesa; mezclar con el pollo, el cebollín, sal y pimienta.','Untar sobre el pan, tostado si se prefiere.'],por:['2 rebanadas de pan con la mitad de la pasta (≈100 g, ½ taza)','2 rebanadas de pan con la mitad de la pasta (≈100 g, ½ taza)']},
+frutaPina:{n:'Piña y té',src:'Minuta (lunes)',sh:EQ,ing:[['Piña en cubos',2,'tazas',330,'pina'],['Té (sin azúcar)',2,'tazas',0]],steps:['Picar la piña en cubos. Endulzar el té solo con stevia, alulosa o sucralosa si se quiere.'],por:['1 taza de piña (165 g) + 1 taza de té','1 taza de piña (165 g) + 1 taza de té']},
+canasta:{n:'Huevos en canasta',src:'Recetario Cnut, p. 14',sh:EQ,ing:[['Pan de molde integral',4,'rebanadas',120,'pan_int'],['Huevos',4,'u',220,'huevo'],['Aceite de oliva',2,'cdtas',10,'aceite'],['Tomate en rodajas',2,'u',200,'tomate'],['Sal',null,'a gusto',0]],steps:['Hacer un agujero al centro de cada rebanada con un vaso.','Calentar un sartén antiadherente con el aceite a fuego medio y tostar una cara del pan unos 2 minutos.','Dar vuelta el pan y poner un huevo en cada agujero.','Cocinar a fuego suave 4 a 5 minutos, sin dar vuelta, hasta que la clara cuaje y la yema quede blanda. Servir con el tomate.'],por:['2 rebanadas con 2 huevos + 1 tomate','2 rebanadas con 2 huevos + 1 tomate']},
+frutaFrutilla:{n:'Frutillas y café cortado',src:'Minuta (martes)',sh:EQ,ing:[['Frutillas',2,'tazas',300,'frutilla'],['Café de grano',2,'tazas',0],['Leche descremada para cortar',100,'ml',100,'leche']],steps:['Lavar y picar las frutillas. Cortar cada café con 50 ml de leche.'],por:['1 taza de frutillas + 1 café cortado','1 taza de frutillas + 1 café cortado']},
+porridge:{n:'Porridge de avena con cacao',src:'Recetario Cnut, p. 17 (avena ajustada a 30 g por persona)',sh:EQ,ing:[['Avena integral',60,'g',60,'avena'],['Leche descremada',400,'ml',400,'leche'],['Cacao amargo en polvo',2,'cdtas',5,'cacao'],['Canela',null,'a gusto',0],['Stevia',null,'a gusto',0],['Arándanos',2,'tazas',300,'arandano'],['Café',2,'tazas',0]],steps:['Poner la leche, la avena y el cacao en una olla y revolver a fuego bajo hasta que suelte el hervor.','Agregar stevia y canela, revolver y retirar.','Servir tibio con los arándanos encima.'],por:['1 pocillo (≈1¼ taza) con 1 taza de arándanos + café','1 pocillo (≈1¼ taza) con 1 taza de arándanos + café']},
+wraps:{n:'Wraps de ricota y huevo',src:'Recetario Cnut, p. 3',sh:EQ,ing:[['Ricota',125,'g',125,'ricota'],['Huevos',4,'u',220,'huevo'],['Espinaca fresca',60,'g',60,'espinaca'],['Tomate',1,'u',100,'tomate'],['Jamón de pavo',80,'g',80,'jamonpavo'],['Aceite de oliva (para el sartén)',1,'cdta',5,'aceite'],['Pizca de sal',null,'a gusto',0]],steps:['Licuar los huevos con la ricota y la sal hasta que quede homogéneo.','Calentar un sartén con unas gotas de aceite (la pauta no permite aceite en spray).','Echar un poco de mezcla, repartirla por el fondo y dejar hasta que esté seca abajo; dar vuelta con espátula. Salen 6 wraps.','Rellenar con espinaca, tomate en láminas y pavo, y enrollar.'],por:['3 wraps rellenos + 1 taza de kiwi + té verde','3 wraps rellenos + 1 taza de kiwi + té verde']},
+frutaKiwi:{n:'Kiwi',src:'Minuta',sh:EQ,ing:[['Kiwi en rodajas',2,'tazas',350,'kiwi']],steps:['Pelar y cortar en rodajas (≈2 kiwis por taza).'],por:['1 taza (≈2 kiwis)','1 taza (≈2 kiwis)']},
+hotcakes:{n:'Hotcakes de manzana y canela',src:'Recetario Cnut, p. 18 (ajustado a 30 g de avena por persona)',sh:EQ,ing:[['Harina de avena integral',60,'g',60,'avena'],['Manzana rallada',0.5,'taza',100,'manzana'],['Huevos',2,'u',110,'huevo'],['Agua',120,'ml',0],['Alulosa',1,'cdta',0],['Canela y esencia de vainilla',null,'a gusto',0],['Aceite de coco (para el sartén)',1,'cdta',5,'aceite'],['Frambuesas',1,'taza',120,'frambuesa'],['Leche descremada para el café',100,'ml',100,'leche']],steps:['Mezclar la harina, la manzana, los huevos, el agua, la alulosa, la canela y la vainilla hasta que no queden grumos.','Calentar un sartén antiadherente con unas gotas de aceite de coco.','Poner un cucharón de mezcla y cocinar 2 minutos por lado. Salen unos 6 hotcakes.','Servir con canela y las frambuesas.'],por:['3 hotcakes + ½ taza de frambuesas + café cortado','3 hotcakes + ½ taza de frambuesas + café cortado']},
+panNube:{n:'Pan nube con quesillo y tomate',src:'Recetario Cnut, p. 5',sh:EQ,ing:[['Queso crema light',100,'g',100,'qcrema'],['Huevos',3,'u',165,'huevo'],['Bicarbonato',0.25,'cdta',0],['Sal, orégano o romero',null,'a gusto',0],['Quesillo',120,'g',120,'quesillo'],['Tomate',1.5,'u',150,'tomate'],['Melón en cubos',2,'tazas',320,'melon'],['Leche descremada para el té',200,'ml',200,'leche']],steps:['Precalentar el horno a 150 °C.','Separar claras y yemas. Batir las claras con el bicarbonato a punto de nieve.','Batir las yemas con el queso crema y una pizca de sal hasta que quede liso.','Unir las claras a la mezcla de yemas con movimientos envolventes.','Poner 6 cucharadas grandes sobre papel de horno y hornear 20 minutos hasta que doren. Dejar enfriar un poco.','Servir con quesillo y tomate en láminas.'],note:'Se usan las claras y las yemas en la misma receta, así que no sobra nada.',por:['3 panes nube con 60 g de quesillo y tomate + 1 taza de melón + té con leche','3 panes nube con 60 g de quesillo y tomate + 1 taza de melón + té con leche']},
+pita:{n:'Pan pita con huevos revueltos y palta',src:'Minuta (domingo)',sh:EQ,ing:[['Pan pita integral',2,'u',120,'pita_int'],['Huevos',4,'u',220,'huevo'],['Palta',80,'g',80,'palta'],['Aceite de oliva',1,'cdta',5,'aceite'],['Sal y pimienta',null,'a gusto',0],['Jugo de naranja natural',400,'ml',400,'jugonar'],['Café',2,'tazas',0]],steps:['Batir los huevos con sal y pimienta.','Cocinar a fuego bajo en un sartén con el aceite, revolviendo, hasta que cuajen cremosos.','Abrir los panes pita, rellenar con el huevo y la palta en láminas.','Exprimir las naranjas al momento.'],por:['1 pan pita con 2 huevos y 40 g de palta + 1 vaso de jugo (200 ml) + café','1 pan pita con 2 huevos y 40 g de palta + 1 vaso de jugo (200 ml) + café']},
+
+cremaZapallo:{n:'Crema de zapallo italiano',src:'Recetario Cnut, p. 23',sh:[.2,.2],batch:'Rinde 5 tazas: sirve para el lunes y el domingo.',ing:[['Aceite de oliva',40,'ml',36,'aceite'],['Puerro en cubos',60,'g',60,'puerro'],['Leche de coco light',400,'ml',400,'cocol'],['Zapallo italiano en cubos',850,'g',850,'zapallo'],['Sal',null,'pizca',0],['Levadura nutricional',1,'cda',5,'levadura']],steps:['Calentar el aceite 1 minuto, agregar el puerro y sofreír 4 minutos.','Agregar el zapallo italiano, la leche de coco y la sal; cocinar 15 minutos a fuego medio.','Licuar hasta la textura deseada y decorar con levadura nutricional.'],note:'El recetario dice leche o crema de coco. Aquí usamos leche de coco light para que la crema quede más liviana.',por:['1 taza (250 ml)','1 taza (250 ml)']},
+lomo:{n:'Lomo asado',src:'Minuta (lunes)',sh:R,ing:[['Lomo liso',280,'g',280,'lomo'],['Ajo',2,'dientes',6,'ajo'],['Aceite de oliva',1,'cdta',5,'aceite'],['Romero, sal y pimienta',null,'a gusto',0]],steps:['Sacar la carne del refrigerador 20 minutos antes. Precalentar el horno a 200 °C.','Frotar el lomo con ajo machacado, aceite, romero, sal y pimienta.','Hornear 25 a 30 minutos (término medio). Dejar reposar 5 minutos antes de cortar.'],por:['≈85 g cocido (120 g crudo), 3 a 4 láminas','≈115 g cocido (160 g crudo), 4 a 5 láminas']},
+arroz:{n:'Arroz basmati',src:'Pauta Fase IV/C',sh:R,ing:[['Arroz basmati crudo',95,'g',95,'arroz'],['Agua',1.5,'tazas',0],['Sal',null,'pizca',0]],steps:['Lavar el arroz hasta que el agua salga clara.','Hervir el agua con sal, agregar el arroz, tapar y cocinar 12 minutos a fuego bajo.','Reposar 5 minutos tapado. Rinde 1¾ taza cocida.'],por:['¾ taza de arroz cocido (≈120 g)','1 taza de arroz cocido (≈160 g)']},
+ensVerde:{n:'Ensalada verde',src:'Pauta (verduras libres)',sh:EQ,ing:[['Lechuga',150,'g',150,'lechuga'],['Tomate',2,'u',200,'tomate'],['Aceite de oliva',2,'cdtas',10,'aceite'],['Limón y sal',null,'a gusto',0]],steps:['Lavar y cortar las verduras. Aliñar con aceite, limón y sal justo antes de servir.'],por:['1 plato (≈1½ taza)','1 plato (≈1½ taza)']},
+jalea:{n:'Jalea diet',src:'Minuta',sh:[.25,.25],batch:'Un sobre rinde 4 porciones.',ing:[['Jalea diet (1 sobre preparado)',500,'ml',500,'jalea']],steps:['Disolver el sobre en agua caliente y fría según el envase. Refrigerar 3 horas.'],por:['½ taza (125 ml)','½ taza (125 ml)']},
+sopaPesto:{n:'Sopa de verduras al pesto',src:'Recetario Cnut, p. 21 (sin champiñones, con más zapallo italiano)',sh:EQ,ing:[['Aceite de oliva',1,'cda',13,'aceite'],['Puerro',40,'g',40,'puerro'],['Porotos verdes',30,'g',30,'porotosv'],['Pimentón rojo',40,'g',40,'pimenton'],['Zapallo italiano en cubos',200,'g',200,'zapallo'],['Agua caliente',3,'tazas',0],['Pesto: albahaca',6,'g',6,'hierba'],['Pesto: aceite de oliva',1,'cdta',5,'aceite'],['Pesto: ajo',0.5,'diente',2,'ajo'],['Pesto: levadura nutricional',1,'cdta',3,'levadura'],['Sal',null,'a gusto',0]],steps:['Sofreír las verduras en el aceite 2 minutos.','Agregar el agua caliente y cocinar tapado 7 minutos.','Licuar la albahaca, el ajo, el aceite y la sal; agregar la levadura.','Servir la sopa y poner el pesto encima.'],por:['1½ taza con 1 cucharadita de pesto','1½ taza con 1 cucharadita de pesto']},
+fetuccini:{n:'Fetuccini de zapallo italiano',src:'Recetario Cnut, p. 27',sh:EQ,ing:[['Zapallo italiano',3,'u',600,'zapallo'],['Aceite de oliva',1,'cdta',5,'aceite'],['Sal',null,'a gusto',0]],steps:['Pelar los zapallos y cortarlos en tiras largas con pelador o espiralizador.','Saltear 2 a 3 minutos en un sartén con el aceite y sal, sin que se ablanden demasiado.'],por:['≈1½ taza de fetuccini','≈1½ taza de fetuccini']},
+bolognesa:{n:'Salsa boloñesa de carne',src:'Recetario Cnut, p. 27 (sin champiñones y con más carne)',sh:R,ing:[['Carne molida 5% grasa',280,'g',280,'molida'],['Cebolla picada',1,'u',120,'cebolla'],['Ajo',2,'dientes',6,'ajo'],['Tomate triturado natural',2,'tazas',480,'tomtrit'],['Aceite de oliva',2,'cdtas',10,'aceite'],['Orégano, sal y pimienta',null,'a gusto',0]],steps:['Dorar la cebolla y el ajo en el aceite.','Agregar la carne y cocinar hasta que pierda el color rosado.','Agregar el tomate y los condimentos; hervir y luego dejar 15 minutos a fuego bajo.'],note:'Tip: haz el doble el martes y guarda la mitad para la cena del jueves.',por:['≈¾ taza de salsa (120 g de carne cruda)','≈1 taza de salsa (160 g de carne cruda)']},
+sorbete:{n:'Sorbete de limón',src:'Minuta (receta simple, no está en el recetario)',sh:EQ,ing:[['Jugo de limón',80,'ml',80,'limon'],['Agua',400,'ml',0],['Ralladura de 1 limón',null,'',0],['Stevia o alulosa',null,'a gusto',0],['Hojas de menta',null,'opcional',0]],steps:['Mezclar el agua, el jugo, la ralladura y el endulzante.','Congelar en una fuente baja 3 a 4 horas, raspando con un tenedor cada 45 minutos hasta que quede granizado.'],por:['≈1 taza de granizado','≈1 taza de granizado']},
+cremaEsparrago:{n:'Crema de espárragos',src:'Recetario Cnut, p. 22 (media receta)',sh:[1/3,1/3],batch:'Rinde 3 tazas; sobra 1 para otro día.',ing:[['Espárragos',500,'g',500,'esparrago'],['Cebolla',1,'u',120,'cebolla'],['Aceite de oliva o de coco',1.5,'cdtas',7,'aceite'],['Caldo de verduras',375,'ml',375,'caldo'],['Ajo picado',1,'cdta',5,'ajo'],['Jengibre',0.5,'cdta',3,'jengibre'],['Romero seco',null,'pizca',0],['Leche de coco light',190,'ml',190,'cocol'],['Sal y pimienta',null,'a gusto',0]],steps:['Sofreír la cebolla, el ajo y el jengibre en el aceite hasta que estén suaves.','Agregar el caldo y llevar a ebullición.','Cortar los espárragos sin la parte leñosa, agregarlos con el romero y cocinar 30 minutos a fuego lento.','Licuar, agregar la leche de coco, salpimentar y calentar 2 minutos más.'],por:['1 taza (250 ml)','1 taza (250 ml)']},
+lentejas:{n:'Guiso de lentejas',src:'Minuta (miércoles), sin papa, choclo ni zapallo amarillo',sh:R,ing:[['Lentejas secas',140,'g',140,'lentejas'],['Cebolla',1,'u',120,'cebolla'],['Zanahoria',1,'u',80,'zanahoria'],['Pimentón rojo',0.5,'u',80,'pimenton'],['Zapallo italiano',1,'u',150,'zapallo'],['Ajo',2,'dientes',6,'ajo'],['Aceite de oliva',1,'cda',13,'aceite'],['Caldo de verduras',3,'tazas',750,'caldo'],['Comino, ají de color, sal',null,'a gusto',0]],steps:['Remojar las lentejas 2 horas (o toda la noche) y colarlas.','Sofreír la cebolla, el ajo, la zanahoria y el pimentón en el aceite con el comino y el ají de color.','Agregar las lentejas y el caldo; cocinar 30 minutos.','Agregar el zapallo italiano en cubos los últimos 10 minutos. Rinde 1¾ taza de lentejas cocidas más las verduras.'],note:'La papa, el choclo y el zapallo amarillo que lleva el guiso tradicional están en la lista de evitar.',por:['¾ taza de lentejas con sus verduras (≈1¼ taza de guiso)','1 taza de lentejas con sus verduras (≈1¾ taza de guiso)']},
+ensTomate:{n:'Ensalada de tomate',src:'Minuta (miércoles)',sh:EQ,ing:[['Tomate',3,'u',300,'tomate'],['Cebolla morada en pluma',40,'g',40,'cebolla'],['Aceite de oliva',1,'cdta',5,'aceite'],['Cilantro y sal',null,'a gusto',0]],steps:['Cortar el tomate en gajos y la cebolla en pluma fina (lavarla en agua fría para que no pique).','Aliñar con aceite, sal y cilantro.'],por:['1 plato (≈1½ tomate)','1 plato (≈1½ tomate)']},
+consome:{n:'Consomé (caldo de verduras casero)',src:'Recetario Cnut, p. 19 (sin champiñones)',sh:[.125,.125],batch:'Tanda para la semana: rinde unos 2 litros.',fixed:[12,0.4,2.2,0.3],ing:[['Cebolla',1,'u',0],['Zanahorias',3,'u',0],['Apio',2,'tallos',0],['Puerro',1,'u',0],['Zapallo italiano',1,'u',0],['Agua',2.5,'litros',0],['Aceite de oliva extra virgen',1,'cda',0],['Perejil, tomillo y laurel',null,'a gusto',0]],steps:['Lavar y cortar las verduras en trozos.','Sofreír la cebolla en el aceite a fuego bajo, sin dorar; agregar el resto de las verduras y saltear.','Cubrir con el agua y hervir a fuego alto. Bajar el fuego, agregar las hierbas y cocinar destapado 1 hora.','Enfriar y colar. Dura 3 días refrigerado; se puede congelar en cubeteras hasta 3 meses.'],note:'Las verduras se cuelan, así que los macros son solo los del líquido (aproximados).',por:['1 taza (250 ml)','1 taza (250 ml)']},
+hamburguesa:{n:'Hamburguesas caseras de vacuno',src:'Minuta (jueves)',sh:R,ing:[['Posta negra molida (5% grasa)',280,'g',280,'molida'],['Cebolla muy picada',40,'g',40,'cebolla'],['Ajo',1,'diente',3,'ajo'],['Comino, orégano, sal y pimienta',null,'a gusto',0]],steps:['Mezclar la carne con la cebolla, el ajo y los condimentos.','Formar 7 hamburguesitas de 40 g.','Cocinar en freidora de aire o al horno a 180 °C, 10 a 12 minutos.'],por:['3 hamburguesitas (120 g crudo)','4 hamburguesitas (160 g crudo)']},
+arrozColiflor:{n:'Arroz de coliflor',src:'Minuta (jueves)',sh:EQ,ing:[['Coliflor',500,'g',500,'coliflor'],['Ajo',1,'diente',4,'ajo'],['Aceite de oliva',1,'cdta',5,'aceite'],['Cebollín',20,'g',20,'cebollin'],['Sal',null,'a gusto',0]],steps:['Rallar la coliflor cruda o pulsarla en la procesadora hasta que parezca arroz.','Saltear con el aceite y el ajo 5 a 6 minutos. Agregar cebollín y sal.'],por:['≈1¼ taza','≈1¼ taza']},
+coleslaw:{n:'Ensalada coleslaw',src:'Recetario Cnut, p. 26 (con menos mayonesa)',sh:EQ,ing:[['Repollo morado en tiras',120,'g',120,'repollo'],['Repollo blanco en tiras',120,'g',120,'repollo'],['Zanahoria rallada',100,'g',100,'zanahoria'],['Mayonesa',2,'cdas',28,'mayo'],['Mostaza Dijon',1,'cdta',5,'mostaza'],['Jugo de limón',1,'cda',15,'limon'],['Sal y pimienta',null,'a gusto',0]],steps:['Mezclar la mayonesa, la mostaza, el limón y la pimienta.','Juntar el repollo y la zanahoria, agregar el aliño y la sal, y mezclar.'],note:'El recetario usa ½ taza de mayonesa para 4 personas. Aquí bajamos a 1 cucharada por persona.',por:['≈1 taza','≈1 taza']},
+cremaTomate:{n:'Crema de tomate con albahaca',src:'Recetario Cnut, p. 20 (sin azúcar)',sh:[.2,.2],batch:'Rinde 5 tazas: sirve para el miércoles en la noche y el viernes al almuerzo.',ing:[['Tomate',700,'g',700,'tomate'],['Pasta de tomate',70,'g',70,'pastatom'],['Caldo de verduras',500,'ml',500,'caldo'],['Crema de coco',100,'g',100,'crcoco'],['Ajo',1,'diente',3,'ajo'],['Cebolla picada',50,'g',50,'cebolla'],['Aceite de oliva',20,'g',20,'aceite'],['Sal',1,'cdta',0],['Orégano y un puñado de albahaca',null,'a gusto',0]],steps:['Sofreír el ajo y la cebolla en el aceite.','Agregar el tomate en cuartos, la pasta de tomate, la sal y el orégano; mezclar unos segundos.','Agregar el caldo y cocinar 15 minutos.','Agregar la crema de coco y la albahaca, licuar y servir.'],note:'La receta original lleva 1 cucharadita de azúcar; se omite porque la pauta no la permite.',por:['1 taza (250 ml)','1 taza (250 ml)']},
+pavo:{n:'Pavo a la mostaza',src:'Minuta (viernes)',sh:R,ing:[['Pechuga de pavo',280,'g',280,'pavo'],['Mostaza antigua',2,'cdas',30,'mostaza'],['Ajo',1,'diente',4,'ajo'],['Jugo de limón',1,'cda',15,'limon'],['Aceite de oliva',1,'cdta',5,'aceite'],['Tomillo, sal y pimienta',null,'a gusto',0]],steps:['Mezclar la mostaza, el ajo, el limón, el aceite y el tomillo.','Cubrir el pavo con la mezcla y dejarlo 20 minutos.','Hornear a 190 °C por 25 minutos, hasta que esté cocido al centro.'],por:['≈90 g cocido (120 g crudo)','≈120 g cocido (160 g crudo)']},
+quinoa:{n:'Ensalada de quinoa al curry',src:'Recetario Cnut, p. 46',sh:R,ing:[['Quinoa cruda',105,'g',105,'quinoa'],['Curry en polvo',1,'cdta',0],['Tomates cherry',1,'taza',150,'tomate'],['Aceitunas en rodajas',10,'u',35,'aceitunas'],['Cebollín',3,'u',30,'cebollin'],['Pepino en cubos con cáscara',1,'u',200,'pepino'],['Cilantro',null,'1 puñado',0],['Jugo de ½ limón',1,'cda',15,'limon'],['Aceite de oliva',1,'cdta',5,'aceite'],['Sal de mar',null,'a gusto',0]],steps:['Lavar la quinoa y cocinarla en el doble de agua con el curry por 15 minutos. Rinde 1¾ taza; dejar enfriar.','Agregar los tomates, las aceitunas, el cebollín y el pepino.','Aliñar con limón, aceite y sal; terminar con cilantro.'],por:['¾ taza de quinoa cocida con sus verduras (≈1¼ taza)','1 taza de quinoa cocida con sus verduras (≈1¾ taza)']},
+polloCurcuma:{n:'Pollo a la cúrcuma',src:'Recetario Cnut, p. 37',sh:R,ing:[['Pechuga de pollo en tiras',280,'g',280,'pollo'],['Pimentón rojo y verde',150,'g',150,'pimenton'],['Cebolla en cubitos',0.5,'u',60,'cebolla'],['Ajo',1,'diente',4,'ajo'],['Cúrcuma',0.5,'cdta',0],['Pimienta y orégano',null,'a gusto',0],['Aceite de oliva',2,'cdtas',10,'aceite'],['Agua',1,'vaso',0]],steps:['Cortar el pollo, la cebolla y el pimentón en tiras y mezclarlos con los condimentos.','Calentar el aceite en un sartén, agregar todo, revolver y tapar.','A los 5 minutos agregar el vaso de agua y cocinar tapado 20 minutos.'],por:['≈1 taza (120 g de pollo crudo)','≈1⅓ taza (160 g de pollo crudo)']},
+colAsada:{n:'Coliflor asada',src:'Recetario Cnut, p. 28 (media receta)',sh:EQ,ing:[['Coliflor',0.5,'u',450,'coliflor'],['Ajo',2,'dientes',6,'ajo'],['Aceite de oliva',2,'cdas',26,'aceite'],['Orégano',0.5,'cda',0],['Paprika',0.5,'cdta',0],['Sal y pimienta',null,'a gusto',0],['Levadura nutricional',0.5,'cda',3,'levadura']],steps:['Cocer la coliflor con el ajo al vapor unos 20 minutos. Precalentar el horno a 180 °C.','Mezclar el aceite con los condimentos y la levadura.','Escurrir la coliflor, bañarla con la mezcla y hornear hasta que dore.'],por:['≈1½ taza','≈1½ taza']},
+ensTomPep:{n:'Ensalada de tomate y pepino',src:'Pauta (verduras libres)',sh:EQ,ing:[['Tomate',2,'u',200,'tomate'],['Pepino',1,'u',200,'pepino'],['Aceite de oliva',1,'cdta',5,'aceite'],['Limón y sal',null,'a gusto',0]],steps:['Cortar en cubos y aliñar justo antes de servir.'],por:['≈1 taza','≈1 taza']},
+calabacines:{n:'Calabacines rellenos de quinoa y lentejas',src:'Recetario Cnut, p. 47 (porción de carbohidrato ajustada a la pauta; pimentón en vez de champiñones)',sh:R,ing:[['Zapallos italianos redondos',4,'u',800,'zapallo'],['Quinoa cruda',60,'g',60,'quinoa'],['Lentejas secas',60,'g',60,'lentejas'],['Espinaca fresca',1,'taza',30,'espinaca'],['Tomates cherry',1,'taza',150,'tomate'],['Pimentón rojo',1,'u',150,'pimenton'],['Cebolla',0.5,'u',60,'cebolla'],['Caldo de verduras',0.5,'taza',125,'caldo'],['Aceite de oliva',1,'cdta',5,'aceite'],['Tomillo y sal',null,'a gusto',0]],steps:['Cocer la quinoa (15 min) y las lentejas remojadas (25 min) por separado. Rinden 1 taza y ¾ taza cocidas.','Precalentar el horno a 190 °C. Cortar la tapa de los zapallos y vaciarlos con una cuchara sin romperlos.','Picar la pulpa con la cebolla, el pimentón y los tomates; cocinar 10 minutos con la mitad del caldo.','Agregar la quinoa, las lentejas, la espinaca, el resto del caldo, tomillo y sal.','Rellenar los zapallos, taparlos, cubrir con papel aluminio y hornear 50 minutos.'],por:['2 calabacines con ¾ taza de relleno de quinoa y lentejas','2 calabacines con 1 taza de relleno de quinoa y lentejas']},
+bavarois:{n:'Bavarois',src:'Recetario Cnut, p. 54',sh:EQ,ing:[['Claras de huevo',2,'u',66,'clara'],['Jalea diet',0.5,'sobre',250,'jalea']],steps:['Preparar la jalea con la mitad del agua que indica el envase y dejarla enfriar hasta que empiece a espesar.','Batir las claras a punto de nieve.','Unir la jalea a las claras con movimientos envolventes y refrigerar hasta que cuaje.'],note:'Las 2 yemas que sobran van en los pimentones rellenos de la cena del mismo domingo.',por:['1 copa (≈1 taza)','1 copa (≈1 taza)']},
+
+cremaBrocoli:{n:'Crema de brócoli',src:'Minuta (lunes)',sh:EQ,ing:[['Brócoli',400,'g',400,'brocoli'],['Cebolla',80,'g',80,'cebolla'],['Ajo',1,'diente',4,'ajo'],['Caldo de verduras',500,'ml',500,'caldo'],['Aceite de oliva',1,'cdta',5,'aceite'],['Sal y nuez moscada',null,'a gusto',0]],steps:['Sofreír la cebolla y el ajo en el aceite.','Agregar el brócoli en ramitos y el caldo; cocinar 12 minutos.','Licuar y ajustar sal y nuez moscada.'],por:['≈1¼ taza','≈1¼ taza']},
+salmon:{n:'Salmón a la plancha',src:'Minuta (lunes)',sh:R,ing:[['Salmón en filetes',300,'g',300,'salmon'],['Aceite de oliva',0.5,'cdta',2,'aceite'],['Limón, eneldo y sal',null,'a gusto',0]],steps:['Secar el salmón y salar.','Calentar una plancha con unas gotas de aceite y poner el salmón con la piel hacia abajo 4 minutos; dar vuelta y dejar 2 a 3 minutos más.','Terminar con limón y eneldo.'],por:['1 filete de ≈130 g crudo','1 filete de ≈170 g crudo']},
+salteado:{n:'Salteado de verduras',src:'Minuta (lunes)',sh:EQ,ing:[['Zapallo italiano',200,'g',200,'zapallo'],['Pimentón',150,'g',150,'pimenton'],['Cebolla',80,'g',80,'cebolla'],['Zanahoria',80,'g',80,'zanahoria'],['Porotos verdes',100,'g',100,'porotosv'],['Aceite de oliva',2,'cdtas',10,'aceite'],['Salsa de soya',1,'cda',15,'soya'],['Ajo',1,'diente',4,'ajo']],steps:['Cortar todo en bastones.','Saltear a fuego alto en el aceite con el ajo, empezando por la zanahoria y los porotos verdes, 6 a 8 minutos.','Terminar con la salsa de soya.'],por:['≈1½ taza','≈1½ taza']},
+chapsui:{n:'Chapsui de pollo con verduras',src:'Minuta (martes), sin champiñones',sh:R,ing:[['Pechuga de pollo en tiras',280,'g',280,'pollo'],['Repollo',200,'g',200,'repollo'],['Zanahoria',100,'g',100,'zanahoria'],['Pimentón',100,'g',100,'pimenton'],['Cebolla',100,'g',100,'cebolla'],['Brotes de soya',100,'g',100,'brotes'],['Cebollín',30,'g',30,'cebollin'],['Ajo y jengibre rallado',1,'cdta',5,'jengibre'],['Salsa de soya',2,'cdas',30,'soya'],['Aceite de oliva',2,'cdtas',10,'aceite']],steps:['Saltear el pollo a fuego alto en la mitad del aceite hasta dorar; reservar.','Saltear en el resto del aceite el ajo, el jengibre, la cebolla, la zanahoria y el pimentón 3 minutos; agregar el repollo 2 minutos más.','Volver a poner el pollo, agregar los brotes y la soya, mezclar 1 minuto y terminar con cebollín.'],por:['≈1½ taza (120 g de pollo crudo)','≈2 tazas (160 g de pollo crudo)']},
+polloPlancha:{n:'Pollo a la plancha',src:'Minuta (miércoles)',sh:R,ing:[['Pechuga de pollo',280,'g',280,'pollo'],['Aceite de oliva',1,'cdta',5,'aceite'],['Limón, ajo, orégano y sal',null,'a gusto',0]],steps:['Abrir la pechuga en filetes delgados y marinar con limón, ajo, orégano y sal 15 minutos.','Cocinar en una plancha caliente con el aceite, 4 minutos por lado.'],por:['1 filete de ≈120 g crudo','1 filete de ≈160 g crudo']},
+pureColiflor:{n:'Puré de coliflor',src:'Recetario Cnut, p. 31',sh:EQ,ing:[['Coliflor',400,'g',400,'coliflor'],['Cebolla',160,'g',160,'cebolla'],['Zanahoria',70,'g',70,'zanahoria'],['Ajo',1,'diente',4,'ajo'],['Agua',800,'ml',0],['Sal',null,'pizca',0]],steps:['Cocer la coliflor, la cebolla, la zanahoria y el ajo en el agua con sal por 15 minutos.','Escurrir, guardando ½ taza del agua de cocción.','Licuar hasta que quede como puré; si está muy espeso, agregar agua de cocción.'],por:['≈1 taza','≈1 taza']},
+ensApio:{n:'Ensalada de apio',src:'Minuta (jueves)',sh:EQ,ing:[['Apio en rodajas',200,'g',200,'apio'],['Jugo de limón',1,'cda',15,'limon'],['Aceite de oliva',1,'cdta',5,'aceite'],['Perejil y sal',null,'a gusto',0]],steps:['Cortar el apio en rodajas finas y aliñar con limón, aceite, perejil y sal.'],por:['≈¾ taza','≈¾ taza']},
+miso:{n:'Sopa miso con tofu',src:'Recetario Cnut, p. 24',sh:EQ,ing:[['Pasta miso',1,'cda',18,'miso'],['Cebollines',2,'u',40,'cebollin'],['Agua',2,'tazas',0],['Alga nori en cuadrados',1,'hoja',2.5,'nori'],['Tofu firme en cubos',200,'g',200,'tofu'],['Zanahoria rallada',1,'u',80,'zanahoria'],['Cilantro o perejil',1,'cda',4,'hierba'],['Salsa de soya (para remojar el tofu)',1,'cda',15,'soya'],['Aceite de oliva',0.5,'cdta',2,'aceite']],steps:['Remojar el tofu en la soya 30 minutos.','Saltear el cebollín y la zanahoria en el aceite; agregar el agua y el nori y cocinar 10 minutos.','Bajar al mínimo, agregar el miso y el tofu y revolver hasta disolver (sin hervir).','Servir con cilantro.'],por:['≈1¼ taza con 100 g de tofu','≈1¼ taza con 100 g de tofu']},
+sashimi:{n:'Sashimi y rolls de pepino',src:'Minuta (viernes), sushi sin arroz',sh:R,ing:[['Salmón fresco apto para sashimi',250,'g',250,'salmon'],['Pepino grande',1,'u',300,'pepino'],['Hojas de nori',2,'u',5,'nori'],['Palta',60,'g',60,'palta'],['Salsa de soya baja en sodio',2,'cdas',30,'soya'],['Jengibre encurtido',null,'opcional',0]],steps:['Cortar la mitad del salmón en láminas para el sashimi.','Cortar el pepino en láminas largas con pelador.','Sobre el nori, poner láminas de pepino, bastones de salmón y palta, y enrollar; cortar en trozos.','Servir con soya.'],note:'Para personas mayores conviene comprar pescado congelado o de proveedor de sushi, o sellar el salmón por fuera.',por:['≈6 láminas + 4 rolls (105 g de salmón)','≈8 láminas + 5 rolls (145 g de salmón)']},
+ceviche:{n:'Ceviche de cochayuyo',src:'Recetario Cnut, p. 25 (media receta)',sh:EQ,ing:[['Cochayuyo (½ atado, cocido)',250,'g',250,'cochayuyo'],['Cebolla',1,'u',120,'cebolla'],['Cilantro',0.5,'atado',15,'hierba'],['Ají verde',0.5,'u',10,'pimenton'],['Limones (jugo)',2,'u',60,'limon'],['Pimentón rojo',0.5,'u',70,'pimenton'],['Aceite de oliva',2,'cdtas',10,'aceite'],['Sal',null,'a gusto',0]],steps:['Hervir el cochayuyo hasta que esté blando, escurrir y enfriar.','Picar en cubitos el cochayuyo, la cebolla, el pimentón, el ají y el cilantro.','Mezclar con el limón, el aceite y la sal. Reposar 1 hora antes de servir.'],por:['≈1 taza','≈1 taza']},
+marinera:{n:'Sopa marinera',src:'Minuta (sábado), sin camarones',sh:R,ing:[['Reineta en trozos',250,'g',250,'reineta'],['Choritos con concha',400,'g',400,'choritos'],['Almejas con concha',300,'g',300,'almejas'],['Cebolla',1,'u',120,'cebolla'],['Pimentón',100,'g',100,'pimenton'],['Zanahoria',80,'g',80,'zanahoria'],['Ajo',2,'dientes',8,'ajo'],['Vino blanco',60,'ml',60,'vino'],['Caldo de verduras',1,'litro',1000,'caldo'],['Aceite de oliva',1,'cda',13,'aceite'],['Ají de color, comino y cilantro',null,'a gusto',0]],steps:['Lavar bien los choritos y las almejas; descartar los que estén abiertos.','Sofreír la cebolla, el ajo, el pimentón y la zanahoria en el aceite con el ají de color.','Agregar el vino, dejar evaporar y sumar el caldo; hervir 10 minutos.','Agregar los mariscos y, cuando se abran (5 minutos), la reineta; cocinar 4 minutos más. Terminar con cilantro.'],por:['≈1¾ taza (105 g de reineta + mariscos)','≈2¼ taza (145 g de reineta + mariscos)']},
+pimentones:{n:'Pimentones rellenos de acelga y carne',src:'Recetario Cnut, p. 33 (con carne molida y sin champiñones)',sh:[3/8,4/8],ing:[['Pimentones rojos',4,'u',600,'pimenton'],['Carne molida 5% grasa',250,'g',250,'molida'],['Acelga picada',200,'g',200,'acelga'],['Cebolla',80,'g',80,'cebolla'],['Ajo',2,'dientes',6,'ajo'],['Yemas (las que sobraron del bavarois)',2,'u',34,'yema'],['Tomate triturado natural',0.5,'taza',120,'tomtrit'],['Aceite de oliva',1,'cdta',5,'aceite'],['Sal, pimienta y perejil',null,'a gusto',0]],steps:['Cortar los pimentones por la mitad a lo largo, sacar semillas y hervirlos 8 minutos en agua con sal; escurrir.','Sofreír la cebolla y el ajo en el aceite, agregar la carne y luego la acelga hasta que se marchite.','Fuera del fuego, mezclar con las 2 yemas para ligar el relleno.','Rellenar las 8 mitades, bañar con el tomate y hornear a 180 °C por 15 minutos.'],por:['3 mitades rellenas (≈95 g de carne cruda)','4 mitades rellenas (≈125 g de carne cruda) · sobra 1 mitad']}
+};
+
+const MEALS={
+des:[
+{id:'D1',t:'Pan con pasta de ave',d:'Lunes',c:['pastaAve','frutaPina']},
+{id:'D2',t:'Huevos en canasta',d:'Martes',c:['canasta','frutaFrutilla']},
+{id:'D3',t:'Porridge de avena',d:'Miércoles',c:['porridge']},
+{id:'D4',t:'Wraps de ricota y huevo',d:'Jueves',c:['wraps','frutaKiwi']},
+{id:'D5',t:'Hotcakes de manzana',d:'Viernes',c:['hotcakes']},
+{id:'D6',t:'Pan nube con quesillo',d:'Sábado',c:['panNube']},
+{id:'D7',t:'Pita con huevos revueltos',d:'Domingo',c:['pita']}],
+alm:[
+{id:'A1',t:'Lomo con arroz basmati',d:'Lunes',carb:1,c:['cremaZapallo','lomo','arroz','ensVerde','jalea']},
+{id:'A2',t:'Fetuccini de zapallo con boloñesa',d:'Martes',c:['sopaPesto','fetuccini','bolognesa','sorbete']},
+{id:'A3',t:'Guiso de lentejas',d:'Miércoles',carb:1,c:['cremaEsparrago','lentejas','ensTomate']},
+{id:'A4',t:'Hamburguesas con arroz de coliflor',d:'Jueves',c:['consome','hamburguesa','arrozColiflor','coleslaw','jalea']},
+{id:'A5',t:'Pavo con ensalada de quinoa',d:'Viernes',carb:1,c:['cremaTomate','pavo','quinoa','sorbete']},
+{id:'A6',t:'Pollo a la cúrcuma',d:'Sábado',c:['consome','polloCurcuma','colAsada']},
+{id:'A7',t:'Calabacines rellenos',d:'Domingo',carb:1,c:['ensTomPep','calabacines','bavarois']}],
+cen:[
+{id:'C1',t:'Salmón con verduras',d:'Lunes',c:['cremaBrocoli','salmon','salteado']},
+{id:'C2',t:'Chapsui de pollo',d:'Martes',c:['consome','chapsui']},
+{id:'C3',t:'Pollo con puré de coliflor',d:'Miércoles',c:['cremaTomate','polloPlancha','pureColiflor']},
+{id:'C4',t:'Spaghetti de zapallo con boloñesa',d:'Jueves',c:['ensApio','fetuccini','bolognesa']},
+{id:'C5',t:'Sopa miso y sashimi',d:'Viernes',c:['miso','sashimi']},
+{id:'C6',t:'Ceviche y sopa marinera',d:'Sábado',c:['ceviche','marinera']},
+{id:'C7',t:'Pimentones rellenos',d:'Domingo',c:['cremaZapallo','pimentones']}]
+};
+const COL={Lunes:['Palmitos','Yogurt sin azúcar'],Martes:['Yogurt sin azúcar','Rollitos de pavo con pasta de palmitos'],'Miércoles':['Apio con pasta de alcachofas','Huevo a la copa'],Jueves:['Huevos de codorniz','Rollitos de pavo con pasta de alcachofas'],Viernes:['Tomates cherry','Leche con cacao sin azúcar'],'Sábado':['Pepino y apio','Espárragos con mayonesa'],Domingo:['Palmitos','Fondos de alcachofa']};
+const TABS=[['des','Desayunos'],['alm','Almuerzos'],['cen','Cenas'],['sem','Semana']];
+const DAYS=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+
+const recipeTotal=c=>{const t=[0,0,0,0];for(const i of c.ing){const f=F[i[4]];if(!f)continue;for(let k=0;k<4;k++)t[k]+=f[k]*i[3]/100}return t};
+const comp=(key,p)=>{const c=C[key];if(c.fixed)return c.fixed.slice();const t=recipeTotal(c);return t.map(v=>v*c.sh[p])};
+const mealMac=(m,p)=>m.c.reduce((a,k)=>{const v=comp(k,p);return a.map((x,i)=>x+v[i])},[0,0,0,0]);
+
+const FR=[[0,''],[.25,'¼'],[1/3,'⅓'],[.5,'½'],[2/3,'⅔'],[.75,'¾']];
+function fq(q,u){
+  if(['g','ml'].includes(u)){return (q>=100?Math.round(q/5)*5:Math.round(q))+' '+u}
+  const w=Math.floor(q+1e-9),r=q-w;let best=FR[0],bd=9;
+  for(const f of FR){const d=Math.abs(r-f[0]);if(d<bd){bd=d;best=f}}
+  let n=w,fr=best[1];if(Math.abs(r-1)<bd){n=w+1;fr=''}
+  const s=(n?n:'')+fr||'0';
+  return u==='u'?s:s+' '+u;
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const r0=v=>Math.round(v);
+const macLine=v=>`<div class="mac"><span><b>${r0(v[1])} g</b> proteína</span><span><b>${r0(v[2])} g</b> carbohidratos</span><span><b>${r0(v[3])} g</b> grasa</span></div>`;
+const bar=v=>{const p=v[1]*4,c=v[2]*4,g=v[3]*9,t=p+c+g||1;return `<div class="bar" aria-hidden="true"><i style="width:${p/t*100}%;background:var(--li)"></i><i style="width:${c/t*100}%;background:#e3b23c"></i><i style="width:${g/t*100}%;background:var(--acc)"></i></div>`};
+
+let tab='des',sel={des:0,alm:0,cen:0},n=1;
+try{const s=JSON.parse(localStorage.getItem('fase4c')||'{}');if(s.tab)tab=s.tab;if(s.sel)sel=Object.assign(sel,s.sel)}catch(e){}
+const save=()=>{try{localStorage.setItem('fase4c',JSON.stringify({tab,sel}))}catch(e){}};
+const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h))tab=h;
+
+const tabsEl=document.getElementById('tabs'),chipsEl=document.getElementById('chips'),mainEl=document.getElementById('main');
+
+function renderTabs(){
+  tabsEl.innerHTML=TABS.map(([k,l])=>`<button role="tab" data-t="${k}" aria-selected="${k===tab}">${l}</button>`).join('');
+}
+function renderChips(){
+  if(tab==='sem'){chipsEl.innerHTML='';chipsEl.style.display='none';return}
+  chipsEl.style.display='';
+  chipsEl.innerHTML=MEALS[tab].map((m,i)=>`<button data-i="${i}" aria-pressed="${i===sel[tab]}"><b>${m.id} · ${m.d}${m.carb?' · ✔':''}</b><span>${esc(m.t)}</span></button>`).join('');
+}
+function person(name,cls,v){return `<div class="pm" style="--c:var(--${cls})"><h3>${name}</h3><div class="k">${r0(v[0])} <small>kcal</small></div>${macLine(v)}${bar(v)}</div>`}
+
+function renderMeal(){
+  const m=MEALS[tab][sel[tab]];
+  const lu=mealMac(m,0),li=mealMac(m,1);
+  let html=`<section class="meal"><h2>${esc(m.t)}</h2><p class="sub">${m.id} · ${m.d} en la semana de ejemplo${m.carb?' · lleva arroz, quinoa o legumbres':''}. Macros por persona para esta comida completa:</p>
+  <div class="top">${person('Ella','lu',lu)}${person('Él','li',li)}</div>
+  <div class="step"><div class="lbl"><b>Cocinar para</b> <small>1 = una comida para los dos. Las recetas marcadas como tanda no cambian.</small></div>
+  <div class="ctl"><button id="mn" aria-label="Menos comidas">−</button><output id="nv">${n}</output><button id="mp" aria-label="Más comidas">+</button></div></div>`;
+  for(const k of m.c){
+    const c=C[k],t=c.batch?1:n;
+    const vl=comp(k,0),vi=comp(k,1);
+    html+=`<article class="rec"><h3>${esc(c.n)}</h3><span class="tag">${esc(c.src)}</span>${c.batch?`<div class="batch">${esc(c.batch)}</div>`:''}
+    <div class="cols"><div><h4>Ingredientes${!c.batch&&n>1?` (×${n})`:''}</h4><ul class="ing">${c.ing.map(i=>`<li><b>${i[1]==null?esc(i[2]):fq(i[1]*t,i[2])}</b><span>${esc(i[0])}</span></li>`).join('')}</ul></div>
+    <div><h4>Preparación</h4><ol class="steps">${c.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${c.note?`<p class="note">${esc(c.note)}</p>`:''}</div></div>
+    <div class="por">
+      <div style="--c:var(--lu)"><h5>Porción de ella</h5><p>${esc(c.por[0])}</p><div class="mac"><span><b>${r0(vl[0])}</b> kcal</span><span><b>${r0(vl[1])} g</b> P</span><span><b>${r0(vl[2])} g</b> C</span><span><b>${r0(vl[3])} g</b> G</span></div></div>
+      <div style="--c:var(--li)"><h5>Porción de él</h5><p>${esc(c.por[1])}</p><div class="mac"><span><b>${r0(vi[0])}</b> kcal</span><span><b>${r0(vi[1])} g</b> P</span><span><b>${r0(vi[2])} g</b> C</span><span><b>${r0(vi[3])} g</b> G</span></div></div>
+    </div></article>`;
+  }
+  mainEl.innerHTML=html+'</section>';
+  document.getElementById('mn').onclick=()=>{if(n>1){n--;renderMeal()}};
+  document.getElementById('mp').onclick=()=>{if(n<7){n++;renderMeal()}};
+}
+
+function renderWeek(){
+  const cell=(g,i)=>{const m=MEALS[g][i];return `<button data-g="${g}" data-i="${i}">${m.id} ${esc(m.t)}${m.carb?' ✔':''}</button>`};
+  let rows='';
+  DAYS.forEach((d,i)=>{
+    const lu=['des','alm','cen'].reduce((a,g)=>a+mealMac(MEALS[g][i],0)[0],0);
+    const li=['des','alm','cen'].reduce((a,g)=>a+mealMac(MEALS[g][i],1)[0],0);
+    rows+=`<tr><td><b>${d}</b></td><td>${cell('des',i)}</td><td>${esc(COL[d][0])}</td><td>${cell('alm',i)}</td><td>${esc(COL[d][1])}</td><td>${cell('cen',i)}</td><td class="kc"><span style="color:var(--lu)">${r0(lu)}</span> / <span style="color:var(--li)">${r0(li)}</span></td></tr>`;
+  });
+  mainEl.innerHTML=`<section class="meal"><h2>Semana de ejemplo</h2><p class="sub">Cada opción del banco se usa una vez. Hay 4 almuerzos con carbohidrato (✔): lunes, miércoles, viernes y domingo. Toca una comida para ver su receta.</p>
+  <table class="week stack"><thead><tr><th>Día</th><th>Desayuno</th><th>Colación mañana</th><th>Almuerzo</th><th>Colación tarde</th><th>Cena</th><th>kcal ella / él*</th></tr></thead><tbody>${rows}</tbody></table>
+  <p class="legend">* Suma aproximada de desayuno, almuerzo y cena, sin colaciones. La pauta no fija una meta de calorías.</p>
+  <p class="note"><b>Para cocinar en tanda (por ejemplo, el domingo):</b> consomé para toda la semana; crema de zapallo italiano para el lunes y el domingo; crema de tomate para el miércoles y el viernes; doble boloñesa el martes para el jueves.</p></section>`;
+}
+
+function render(){renderTabs();renderChips();tab==='sem'?renderWeek():renderMeal();save()}
+
+tabsEl.addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;tab=b.dataset.t;n=1;history.replaceState(null,'','#'+tab);render()});
+chipsEl.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;sel[tab]=+b.dataset.i;n=1;render();window.scrollTo({top:chipsEl.offsetTop-8,behavior:'smooth'})});
+mainEl.addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;tab=b.dataset.g;sel[tab]=+b.dataset.i;n=1;history.replaceState(null,'','#'+tab);render();window.scrollTo({top:0})});
+window.addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(TABS.some(t=>t[0]===k)){tab=k;render()}});
+render();
+}
+</script>
+</body>
+</html>
